@@ -8,11 +8,15 @@ Ik besprak ook nog hoe ik het kon aanpakken qua data. Ik besloot de Swapi Star W
 
 ## Dinsdag 23 November
 
-Voor de uitleg van Angelo ging ik nog verder met het ophalen van de character data uit de Star Wars API in een lokaal bestand. Ik moest steeds calls doen op de website en de data te kopiëren. En na dat gedaan te hebben probeerde ik al de data op te halen in de app via een `console.log`
+Voor de uitleg van Angelo ging ik nog verder met het ophalen van de character data uit de Star Wars API in een lokaal bestand. Ik moest steeds calls doen op de website en de data te kopiëren. En na dat gedaan te hebben probeerde ik al de data op te halen in de app via een `console.log`. En dat lukte toen wel.
 
-Toen was het tijd voor de dagelijkste uitleg, dit keer over `useState()`, `useContext()` en `useEffect()`. 
+Toen was het tijd voor de dagelijkste uitleg, dit keer over `useState()`, `useContext()` en `useEffect()`. Angelo liet verschillende voorbeelden zien en waarom en hoe je deze React functions gebruikt. Ik besloot daarna aan de slag te gaan met `useContext()` zodat ik de character data kan gebruiken door de hele App ongeacht in welke element het zit en hoe diep het genest staat. Met het voorbeeld van Angelo en zijn hulp was het gelukt om de de data op een pagina te krijgen. Hij liet me ook zien hoe ik de spread operator kon gebruiken
 
 ## Woensdag 24 November
+
+'s Ochtends heb ik de repo bijgewerkt door de Wiki aan te maken. Daarna was er een korte uitleg van Angelo over hoe je D3 kan intergreren in React door gebruik te maken van een `useRef` function die React bied. En gelijk daarna was er een gast college van level30wizards. Een bedrijfje opgezet door oud cmd studenten die vette dingen maken met Three.js en WebGL. Dit was niet heel relevant voor nu maar eigenlijk was het bedoeld vooral voor de andere opleiding die dit jaar gestart is. 
+
+Na de college's heb ik `react-router` werkend gekregen met behulp van een tutorial en wat documententie. Dat was verwassend makkelijk. Ik maakte drie routes; Home, Filter en Visulisation. Op filter zie je alle characters net als ik gedaan had de dag er voor en op visualisation ga ik nog een visualisatie maken met of zonder D3 maar dat weer ik voor nu nog niet.
 
 ## Donderdag 25 November
 
