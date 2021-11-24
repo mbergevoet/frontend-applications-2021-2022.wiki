@@ -18,7 +18,11 @@ Toen was het tijd voor de dagelijkste uitleg, dit keer over `useState()`, `useCo
 
 Na de college's heb ik `react-router` werkend gekregen met behulp van een [tutorial](https://www.youtube.com/watch?v=aZGzwEjZrXc) en wat documententie. Dat was verwassend makkelijk. Ik maakte drie routes; Home, Filter en Visulisation. Op filter zie je alle characters net als ik gedaan had de dag er voor en op visualisation ga ik nog een visualisatie maken met of zonder D3 maar dat weer ik voor nu nog niet. Ook heb ik de pagina's gestylt met styling die ik al eerder geschreven had voor een vak van de minor. Dat moest alleen nog een beetje omgezet worden naar sass.
 
+Vicent hielp met nog met het voorbereiden van de data voor de visualisatie. Ik wilde de oogkleuren van de characters filteren en bij elkaar optellen en dat was even lastig. Maar met een foreach was het gelukt die door elk item heen gaat en checkt of de oog kleur al bestaat en het dan bij een counter optelt.
+
 ## Donderdag 25 November
+
+https://www.d3indepth.com/force-layout/
 
 ## Vrijdag 26 November
 
