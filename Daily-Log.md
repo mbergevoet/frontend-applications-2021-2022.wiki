@@ -16,7 +16,7 @@ Toen was het tijd voor de dagelijkste uitleg, dit keer over `useState()`, `useCo
 
 's Ochtends heb ik de repo bijgewerkt door de Wiki aan te maken. Daarna was er een korte uitleg van Angelo over hoe je D3 kan intergreren in React door gebruik te maken van een `useRef` function die React bied. En gelijk daarna was er een gast college van level30wizards. Een bedrijfje opgezet door oud cmd studenten die vette dingen maken met Three.js en WebGL. Dit was niet heel relevant voor nu maar eigenlijk was het bedoeld vooral voor de andere opleiding die dit jaar gestart is. 
 
-Na de college's heb ik `react-router` werkend gekregen met behulp van een tutorial en wat documententie. Dat was verwassend makkelijk. Ik maakte drie routes; Home, Filter en Visulisation. Op filter zie je alle characters net als ik gedaan had de dag er voor en op visualisation ga ik nog een visualisatie maken met of zonder D3 maar dat weer ik voor nu nog niet.
+Na de college's heb ik `react-router` werkend gekregen met behulp van een [tutorial](https://www.youtube.com/watch?v=aZGzwEjZrXc) en wat documententie. Dat was verwassend makkelijk. Ik maakte drie routes; Home, Filter en Visulisation. Op filter zie je alle characters net als ik gedaan had de dag er voor en op visualisation ga ik nog een visualisatie maken met of zonder D3 maar dat weer ik voor nu nog niet. Ook heb ik de pagina's gestylt met styling die ik al eerder geschreven had voor een vak van de minor. Dat moest alleen nog een beetje omgezet worden naar sass.
 
 ## Donderdag 25 November
 
