@@ -22,7 +22,11 @@ Vicent hielp met nog met het voorbereiden van de data voor de visualisatie. Ik w
 
 ## Donderdag 25 November
 
-https://www.d3indepth.com/force-layout/
+De uitleg van Angelo ging over de `reduce`, `filter` en `sort` functions die standaard in JavaScript zitten en die erg krachtig zijn wanneer je ze goed gebruikt bij het opschonen van data die je in je React App gebruikt. Hij liet een voorbeeld zien van hoe je een filter functionaliteit kan maken in react met een dropdown menu waarin je een jaar selecteerd waarop je wilt filteren. Ook was er nog wat uitleg over `react-router` ook al had ik die al werkend in mijn project. Maar na de uitleg ben ik toch nog maar wat gaan verbeteren aan hoe het werkt door `Link` elementen toe te voegen in plaats van `<a>` tags en zette ik de `BrowserRouter` om de hele App heen in plaats van in de App om alles heen.
+
+Ik ben gaan duiken in [het voorbeeld](https://www.d3indepth.com/force-layout/) wat Vincent mij had laten zien de dag er voor. Ik wil de oogkleuren daarin zetten en de grootte van de bolletjes laten afhangen van hoe vaak een kleur voor komt.
+
+Angelo hielp me later nog ook een filter functionaliteit te schrijven voor mijn eigen App. En ik wilde de data anders structureren om beter te kunnen passen in mijn datavisualisatie. Daarvoor moest ook de code die ik eerder met Vincent bedacht had herschreven worden naar een `reduce` versie.
 
 ## Vrijdag 26 November
 
