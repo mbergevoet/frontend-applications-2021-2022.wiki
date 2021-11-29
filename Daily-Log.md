@@ -26,9 +26,16 @@ De uitleg van Angelo ging over de `reduce`, `filter` en `sort` functions die sta
 
 Ik ben gaan duiken in [het voorbeeld](https://www.d3indepth.com/force-layout/) wat Vincent mij had laten zien de dag er voor. Ik wil de oogkleuren daarin zetten en de grootte van de bolletjes laten afhangen van hoe vaak een kleur voor komt.
 
-Angelo hielp me later nog ook een filter functionaliteit te schrijven voor mijn eigen App. En ik wilde de data anders structureren om beter te kunnen passen in mijn datavisualisatie. Daarvoor moest ook de code die ik eerder met Vincent bedacht had herschreven worden naar een `reduce` versie.
+Angelo hielp me later nog ook een filter functionaliteit te schrijven voor mijn eigen App. En ik wilde de data anders structureren om beter te kunnen passen in mijn datavisualisatie. Daarvoor moest ook de code die ik eerder met Vincent bedacht had herschreven worden naar een `reduce` versie. Met de opgeschoonde data kon ik dan verder in Vizhub.
 
 ## Vrijdag 26 November
+
+Eindelijk is het gelukt om mijn visualisatie werkend te krijgen in mijn React App. Na voorbeelden van Vicent en andere studenten te hebben gebruikt ben ik die eerst om gaan zetten naar mijn eigen data in Vizhub. Een code sandbox service speciaal voor D3. Ik had daar al eerder in gewerkt vorig jaar. De opgeschoonde data van de dag er voor probeerde ik er in te zetten en ik probeerde de D3 code te begrijpen. Toen was dat eindelijk gelukt en kon ik de bolletjes van de force layout de grootte maken als van hoe vaak een oogkleur voor kwam. 
+Toen moest dat nog in React. Angelo had een voorbeeldje online gezet met code er in die het mogelijk maakt om direct D3 code in React te gebruiken zonder dat het herschreven hoeft te worden. Ik verwachtte niet dat het in één keer zou werken maar zodra ik mijn Vizhub code er in zette kreeg ik direct wat te zien in de App. Toen hoefde ik de visualisatie alleen nog maar op een goede positie op het scherm krijgen maar ook dat was redelijk eenvoudig aan te passen met D3.
+
+Angelo hielp me later nog met toevoegen van de episode title aan de filter functie. Mij leek dat best makkelijk maar uiteindelijk bleek dat het toch nog best ingewikkeld was. Het moest met een `find()` functie.
+
+Thuis was ik nog een beetje gaan sleutelen aan de D3 code omdat ik wilde dat elk bolletje een aparte kleur kreeg zodat je ook echt iets kan aflezen in de visualisatie. 
 
 # Week 2
 
