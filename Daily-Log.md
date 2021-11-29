@@ -41,6 +41,12 @@ Thuis was ik nog een beetje gaan sleutelen aan de D3 code omdat ik wilde dat elk
 
 ## Maandag 29 November
 
+Wiki schrijven
+Deloyen op Heroku
+Kijken naar tooltips op visualisatie
+Legenda toevoegen
+Router voor detail pagina opzetten
+
 ## Dinsdag 30 November
 
 ## Woensdag 1 December
