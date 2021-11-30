@@ -6,7 +6,7 @@
 
 [ :open_book: Daily log](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/Daily-Log)
 
-# Frameworks
+# React
 
 [:cyclone: React Basics](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/React-Basics)
 
