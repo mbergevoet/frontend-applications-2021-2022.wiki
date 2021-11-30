@@ -41,13 +41,31 @@ Thuis was ik nog een beetje gaan sleutelen aan de D3 code omdat ik wilde dat elk
 
 ## Maandag 29 November
 
-Wiki schrijven
+- Wiki schrijven
 Deloyen op Heroku
 Kijken naar tooltips op visualisatie
 Legenda toevoegen
 Router voor detail pagina opzetten
 
 ## Dinsdag 30 November
+
+Ik heb geprobeert om verder te werken aan de detail pagina van de characters. De url werkte eerst nog niet goed met het id. Ik had het zo geschreven in mijn router
+
+```html
+<Route exact path="/filter/:characterId"><CharacterDetails /></Route>
+```
+In een character object zit dus de url van dat character binnen de API. Dus ik dacht, wat als ik de url daar van pak en het begin er af haal met een replace, dan werkt het id wel. En dat werkt ook
+```js
+const id = url.replace("https://swapi.dev/api/people/", "");
+```
+De data moet dan nog binnen krijgen van het character dat je aanklikt. Daarvoor dacht ik slim te zijn door adresbalk uit te lezen en dan weer het stukje wat ik er van af knip er weer aan te plakken zodat ik het kan opzoeken met een `map()` of `forEach()` het de context. Maar dat lukte niet helemaal.
+
+```js
+const path = window.location.pathname;
+const query = path.replace("/filter/", "https://swapi.dev/api/people/");
+```
+ 
+Ik heb Daniël ook peer feedback gegeven op zijn repo. Ik keek naar zijn code, mappen structuur, Wiki, README en onnodige bestanden. 
 
 ## Woensdag 1 December
 
