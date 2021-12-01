@@ -4,21 +4,115 @@
 
 Ik ben begonnen met het opzetten van deze repo en een basis react app opgezet met `npx creat-react-app`. Die genereerd alle bestanden en dependacies automatisch voor je zodat je direct aan de slag kan gaan. Ik had wat moeite met het opzetten van de repo omdat ik een bestaande repo moest koppelen aan de map waarin ik de react app gemaakt had. Na wat geklooi was het me eindelijk gelukt om te pullen, committen en pushen. En ik kon wat testjes doen met nieuwe components aanmaken in React. Ik maakte eerste een knop die ik kon klikken en dat er dan een counter omhoog ging met de functie `useState`. Vervolgens maakte ik nog een elementeje er bij waarin die counter zichtbaar werd. Ik moest dan de counter globaal in `App.js` zetten en die doorgeven aan de knop en het element waar de count in zichtbaar werd. Daarbij vroeg ik hulp aan Angelo.
 
-Ik besprak ook nog hoe ik het kon aanpakken qua data. Ik besloot de Swapi Star Wars API te gebruiken om character data uit te gebruiken. Ik had deze API al eerder gebruikt bij een opdracht in de Minor Web Design & Development. Om het wat makkelijker te maken om te werken met de data begon ik met een lokaal bestand om daar alle Character data in te zetten.
+Ik besprak ook nog hoe ik het kon aanpakken qua data. Ik besloot de Swapi Star Wars API te gebruiken om character data uit te gebruiken. Ik had deze API al eerder gebruikt bij een vak in de Minor Web Design & Development. Om het wat makkelijker te maken om te werken met de data begon ik met een lokaal bestand om daar alle Character data in te zetten. Dit in plaats van de data de fetchen van de API. 
 
 ## Dinsdag 23 November
 
-Voor de uitleg van Angelo ging ik nog verder met het ophalen van de character data uit de Star Wars API in een lokaal bestand. Ik moest steeds calls doen op de website en de data te kopiëren. En na dat gedaan te hebben probeerde ik al de data op te halen in de app via een `console.log`. En dat lukte toen wel.
+Voor de uitleg van Angelo ging ik nog verder met het ophalen van de character data uit de Star Wars API in het lokale bestand. Ik moest steeds calls doen op de website en de data te kopiëren naar het bestand tot ik alle characters had. En na dat gedaan te hebben probeerde ik al de data op te halen in de app via een `console.log`. En dat lukte toen wel door de data te importen.
 
-Toen was het tijd voor de dagelijkste uitleg, dit keer over `useState()`, `useContext()` en `useEffect()`. Angelo liet verschillende voorbeelden zien en waarom en hoe je deze React functions gebruikt. Ik besloot daarna aan de slag te gaan met `useContext()` zodat ik de character data kan gebruiken door de hele App ongeacht in welke element het zit en hoe diep het genest staat. Met het voorbeeld van Angelo en zijn hulp was het gelukt om de de data op een pagina te krijgen. Hij liet me ook zien hoe ik de spread operator kon gebruiken
+```js
+import peopleData from '../data/people-data.json';
+console.log(peopleData);
+```
+
+Toen was het tijd voor de dagelijkste uitleg, dit keer over `useState()`, `useContext()` en `useEffect()`. Angelo liet verschillende voorbeelden zien en waarom en hoe je deze React functions gebruikt.
+
+Ik besloot daarna aan de slag te gaan met `useContext()` zodat ik de character data kan gebruiken door de hele App ongeacht in welke element het zit en hoe diep het element genest staat. Met het voorbeeld van Angelo en zijn hulp was het gelukt om de de data op een pagina te krijgen. 
+
+Eerst word een context aangemaakt die met een `useState()` en `useEffect()` gevuld word wanneer de data er is. Vervolgens word de json doorgegeven aan het StarWarsContext element die het weer door geeft aan al zijn children door `(children)`.
+
+```js
+const StarWarsContext = createContext(null);
+
+export const StarWarsProvider = ({ children }) => {
+    const [json, setJson] = useState(null);
+    useEffect(() => {
+        setJson(peopleData);
+    }, []);
+
+    return (
+        <StarWarsContext.Provider value={json}>{children}</StarWarsContext.Provider>
+    );
+};
+```
+
+Hij liet me ook zien hoe ik de spread operator kon gebruiken om de properties van de characters door te geven en er uit te halen wat nodig is voor het component dat je wilt renderen. In mijn geval is dat een component dat voor elk character word aangemaakt genaamd `<CharacterCard>`. 
+
+Ik gooi er de character data in die met de spread operator `{..character}` word door gegeven.
+
+```js
+{filtered?.map((character) => (
+  <CharacterCard {...character} />
+))}
+```
+
+In het `CharacterCard` component haal ik die er uit door die als argument mee te geven om weer te gebruiken in de elementen die het component returned.
+
+```js
+function CharacterCard({ name, height, mass, eye_color, birth_year }) {
+    return (
+        <div class="character-wrapper">
+            <h2>{name}</h2>
+            <img src={characterIcon} alt="Darth Vader Icon" />
+            <ul>
+                <li>{height}</li>
+                <li>{mass}</li>
+                <li>{eye_color}</li>
+                <li>{birth_year}</li>
+            </ul>
+        </div>
+    );
+}
+```
+
+In de character card moest ook een afbeelding komen en daar zat ik nog mee te worstelen. Het lukte me niet om de url van het bestand werkend te krijgen dus besloot ik het te proberen via een `::before` pseudo element in css maar ook dat lukte niet. Ik kwam er toen achter dat je ook een afbeelding moet importen om hem te kunnen gebruiken.
+
+```js
+import characterIcon from '../images/character-icon.png';
+
+<img src={characterIcon} alt="Darth Vader Icon" />
+```
 
 ## Woensdag 24 November
 
-'s Ochtends heb ik de repo bijgewerkt door de Wiki aan te maken. Daarna was er een korte uitleg van Angelo over hoe je D3 kan intergreren in React door gebruik te maken van een `useRef` function die React bied. En gelijk daarna was er een gast college van level30wizards. Een bedrijfje opgezet door oud cmd studenten die vette dingen maken met Three.js en WebGL. Dit was niet heel relevant voor nu maar eigenlijk was het bedoeld vooral voor de andere opleiding die dit jaar gestart is. 
+'s Ochtends heb ik de repo bijgewerkt door de Wiki aan te maken. Daarna was er een korte uitleg van Angelo over hoe je D3 kan intergreren in React door gebruik te maken van een `useRef` function die React bied waarmee je D3 in React kunt laten werken. En gelijk daarna was er een gast college van Level30wizards. Een bedrijfje opgezet door oud cmd studenten die vette dingen maken met Three.js en WebGL. Dit was niet heel relevant voor nu maar eigenlijk was het bedoeld vooral voor de andere opleiding die dit jaar gestart is. 
 
-Na de college's heb ik `react-router` werkend gekregen met behulp van een [tutorial](https://www.youtube.com/watch?v=aZGzwEjZrXc) en wat documententie. Dat was verwassend makkelijk. Ik maakte drie routes; Home, Filter en Visulisation. Op filter zie je alle characters net als ik gedaan had de dag er voor en op visualisation ga ik nog een visualisatie maken met of zonder D3 maar dat weer ik voor nu nog niet. Ook heb ik de pagina's gestylt met styling die ik al eerder geschreven had voor een vak van de minor. Dat moest alleen nog een beetje omgezet worden naar sass.
+Na de college's heb ik `react-router-dom` werkend gekregen met behulp van een [tutorial](https://www.youtube.com/watch?v=aZGzwEjZrXc) en wat documententie. Dat was verwassend makkelijk. Ik maakte drie routes; Home, Filter en Visulisation. Dat ziet er dan zo uit in de code.
 
-Vicent hielp met nog met het voorbereiden van de data voor de visualisatie. Ik wilde de oogkleuren van de characters filteren en bij elkaar optellen en dat was even lastig. Maar met een foreach was het gelukt die door elk item heen gaat en checkt of de oog kleur al bestaat en het dan bij een counter optelt.
+```html
+<div className="App">
+  <StarWarsProvider>
+    <NavBar />
+    <Route exact path="/"><Home /></Route>
+    <Route exact path="/filter"><Filter /></Route>
+    <Route exact path="/visualisation"><Visualisation /></Route>
+  </StarWarsProvider>
+</div>
+```
+
+De navigatie blijft altijd staan op elke pagina, vandaar dat die boven de rest staat. Alleen de 'body' van de app veranderd wanneer je van route wisselt.
+
+Op de home route komt een landings pagina waar je kan kiezen of je de characters of de visualisatie wilt zien. Op de filter route zie je alle characters net als ik gedaan had de dag er voor. Op visualisation de route ga ik nog een visualisatie maken met of zonder D3 maar dat weet ik voor nu nog niet. Ook heb ik de pagina's gestylt met styling die ik al eerder geschreven had voor een vak van de minor. De CSS moest alleen nog een beetje omgezet worden naar SASS. Dat was eenvoudig te installeren net als alle andere npm packages door `npm i sass -D` te doen. de `-D` is voor een dev depedency omdat ik het allen daar voor nodig heb. SASS zorg er voor dat je CSS kunt nesten net als HTML wat zorg voor minder code. Hier onder een voorbeeldje hoe dat werkt.
+
+```css
+header {
+   height: auto;
+   width: 100vw;
+   border-bottom: 1px solid #333333;
+
+   div {
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid #333333;
+
+      img {
+         padding: 1.5rem 0;
+      }
+   }
+}
+```
+
+Vicent hielp met nog met het voorbereiden van de data voor de visualisatie. Ik wilde de oogkleuren van de characters filteren en bij elkaar optellen en dat was even lastig. Maar met een `forEach` was het gelukt die door elk item heen gaat en checkt of de oog kleur al bestaat en het dan bij een counter optelt.
 
 ## Donderdag 25 November
 
