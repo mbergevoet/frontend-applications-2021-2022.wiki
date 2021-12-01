@@ -161,16 +161,111 @@ if (starWarsJson) {
 ```
 
 
-Met de opgeschoonde data kon ik dan verder in [Vizhub](https://vizhub.com/). Ik kopieerde daar het voorbeeld in en probeerde mijn eige
+Met de opgeschoonde data kon ik dan verder in [Vizhub](https://vizhub.com/). Ik kopieerde daar het voorbeeld in en probeerde mijn eigen data er in te zetten.
 
 ## Vrijdag 26 November
 
-Eindelijk is het gelukt om mijn visualisatie werkend te krijgen in mijn React App. Na voorbeelden van Vicent en andere studenten te hebben gebruikt ben ik die eerst om gaan zetten naar mijn eigen data in Vizhub. Een code sandbox service speciaal voor D3. Ik had daar al eerder in gewerkt vorig jaar. De opgeschoonde data van de dag er voor probeerde ik er in te zetten en ik probeerde de D3 code te begrijpen. Toen was dat eindelijk gelukt en kon ik de bolletjes van de force layout de grootte maken als van hoe vaak een oogkleur voor kwam. 
-Toen moest dat nog in React. Angelo had een voorbeeldje online gezet met code er in die het mogelijk maakt om direct D3 code in React te gebruiken zonder dat het herschreven hoeft te worden. Ik verwachtte niet dat het in één keer zou werken maar zodra ik mijn Vizhub code er in zette kreeg ik direct wat te zien in de App. Toen hoefde ik de visualisatie alleen nog maar op een goede positie op het scherm krijgen maar ook dat was redelijk eenvoudig aan te passen met D3.
+Eindelijk was het gelukt om mijn visualisatie werkend te krijgen in mijn React App. Na voorbeelden van Vicent en andere studenten te hebben gebruikt ben ik die eerst om gaan zetten naar mijn eigen data in Vizhub. Een code sandbox service speciaal voor D3. Ik had daar al eerder in gewerkt vorig jaar. De opgeschoonde data van de dag er voor probeerde ik er in te zetten en ik probeerde de D3 code te begrijpen. Toen was dat eindelijk gelukt en kon ik de bolletjes van de force layout de grootte maken als van hoe vaak een oogkleur voor kwam. 
 
-Angelo hielp me later nog met toevoegen van de episode title aan de filter functie. Mij leek dat best makkelijk maar uiteindelijk bleek dat het toch nog best ingewikkeld was. Het moest met een `find()` functie.
+Dit lukte door te mappen over de data en voor elke oogkleur `radius`, `category`. De `radius` is dus de optel som van alle oogkleuren van elke unieke kleur.
 
-Thuis was ik nog een beetje gaan sleutelen aan de D3 code omdat ik wilde dat elk bolletje een aparte kleur kreeg zodat je ook echt iets kan aflezen in de visualisatie. 
+```js
+const nodes = data.map(function (d, index) {
+   return {
+      radius: d.count * 7,
+      category: index % 1
+   }
+});
+```
+
+Thuis wilde ik nog heel graag zorgen dat de bollen ook de kleur van de ogen hadden en ook dat lukte uiteindelijk door een appart array aan te maken met de kleuren in en dan de index uit dat array te pakken die overeen kwam met die van de opgetelde data.
+
+
+```js
+const eyeColorScale = ['#2E536F', '#F5FC6A', '#FF4D29', '#634E34', '#497665', '#000', '#FF8229', '#C3C185', '#FF8ad8', '#FFF', '#A72AC7', '#F7D000', '#06913B', '#FFF'];
+
+const nodes = data.map(function (d, index) {
+   return {
+      radius: d.count * 7,
+      category: index % 1,
+      fill: eyeColorScale[index]
+   }
+});
+
+```
+
+Toen moest dat nog in React. Angelo had een voorbeeldje online gezet met code er in die het mogelijk maakt om direct D3 code in React te gebruiken zonder dat het herschreven hoeft te worden. 
+
+```js
+const useD3 = (renderChartFn, dependencies) => {
+    const ref = React.useRef();
+
+    React.useEffect(() => {
+        renderChartFn(d3.select(ref.current));
+        return () => { };
+    }, dependencies);
+    return ref;
+};
+```
+
+```js
+import useD3 from "../helpers/useD3";
+
+const ref = useD3(
+   (svg) => {
+      // D3 code hier
+   });
+              
+```
+
+Door `useRef()` te gebruiken kun je D3 in React gebruiken en controle over de DOM geven. En door het een component een functie te maken kun je die weer importeren en direct je D3 code in zetten.
+
+Ik verwachtte niet dat mijn code uit Vizhub in één keer zou werken maar zodra ik mijn Vizhub code er in zette kreeg ik direct wat te zien in de App. Toen hoefde ik de visualisatie alleen nog maar op een goede positie op het scherm krijgen maar ook dat was redelijk eenvoudig aan te passen met D3.
+
+Angelo hielp me later nog met toevoegen van de episode title aan de filter functie. Mij leek dat best makkelijk maar uiteindelijk bleek dat het toch nog best ingewikkeld was. Het moest met een `find()` uiteindelijk.
+
+Eerst moest in een select input maken die dynamisch opgebouwd is. Daarvoor maakte ik een array aan
+
+```js
+const Episodes = [
+    { id: "https://swapi.dev/api/films/4/", label: "Episode 1", title: "The Phantom Menace" },
+    { id: "https://swapi.dev/api/films/5/", label: "Episode 2", title: "Attack Of The Clones" },
+    { id: "https://swapi.dev/api/films/6/", label: "Episode 3", title: "Revenge Of The sith" },
+    { id: "https://swapi.dev/api/films/1/", label: "Episode 4", title: "A New Hope" },
+    { id: "https://swapi.dev/api/films/2/", label: "Episode 5", title: "The Empire strikes Back" },
+    { id: "https://swapi.dev/api/films/3/", label: "Episode 6", title: "Return Of The Jedi" }
+];
+```
+
+Door in de return van het component te loopen over dit array kan ik voor elk item een select option aan maken met de juiste data.
+
+```html
+<select name="episodeSelector" id="select-episode" value={selectedEpisodeId} onChange={onEpisodeChange}>
+   option value="">Select Episode</option>
+   {Episodes.map(item => (
+      <option value={item.id}>{item.label}</option>
+   ))}
+</select>
+```
+
+
+
+```
+const [selectedEpisodeId, setEpisode] = useState("");
+const onEpisodeChange = (e) => {
+        setEpisode(e.currentTarget.value)
+}
+const starWarsJson = useContext(StarWarsContext);
+const filtered = starWarsJson && selectedEpisodeId ? starWarsJson.results.filter(item => {
+   return item.films.includes(selectedEpisodeId);
+}) : starWarsJson?.results
+
+const selectedEpisode = selectedEpisodeId && Episodes.find(item => item.id === selectedEpisodeId);
+
+if (!filtered) {
+   return null
+}
+```
 
 # Week 2
 
