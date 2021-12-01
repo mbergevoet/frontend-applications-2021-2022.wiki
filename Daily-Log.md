@@ -114,6 +114,27 @@ header {
 
 Vicent hielp met nog met het voorbereiden van de data voor de visualisatie. Ik wilde de oogkleuren van de characters filteren en bij elkaar optellen en dat was even lastig. Maar met een `forEach` was het gelukt die door elk item heen gaat en checkt of de oog kleur al bestaat en het dan bij een counter optelt.
 
+```js
+if (starWarsJson) {
+        // loopt over de json heen en returned alleen de oogkleur van elk character
+        const eyeColor = starWarsJson.results.map((item) => {
+            return { eye_color: item.eye_color }
+        });
+        // daarna moeten de waaren opgeteld worden
+        const eyeColorCount = [];
+        eyeColor.forEach(item => {
+            // als de oogkleur nog niet bestaat maak een nieuwe
+            if (!eyeColorCount[item.eye_color]) {
+                eyeColorCount[item.eye_color] = 1;
+            // als de oogkleur wel bestaat tel eentje op bij die oogkleur
+            } else {
+                eyeColorCount[item.eye_color]++;
+            }
+        });
+        console.log(eyeColorCount);
+    }
+```
+
 ## Donderdag 25 November
 
 De uitleg van Angelo ging over de `reduce`, `filter` en `sort` functions die standaard in JavaScript zitten en die erg krachtig zijn wanneer je ze goed gebruikt bij het opschonen van data die je in je React App gebruikt. Hij liet een voorbeeld zien van hoe je een filter functionaliteit kan maken in react met een dropdown menu waarin je een jaar selecteerd waarop je wilt filteren. Ook was er nog wat uitleg over `react-router` ook al had ik die al werkend in mijn project. Maar na de uitleg ben ik toch nog maar wat gaan verbeteren aan hoe het werkt door `Link` elementen toe te voegen in plaats van `<a>` tags en zette ik de `BrowserRouter` om de hele App heen in plaats van in de App om alles heen.
