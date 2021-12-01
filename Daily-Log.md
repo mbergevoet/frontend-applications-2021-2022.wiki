@@ -4,7 +4,7 @@
 
 Ik ben begonnen met het opzetten van deze repo en een basis react app opgezet met `npx creat-react-app`. Die genereerd alle bestanden en dependacies automatisch voor je zodat je direct aan de slag kan gaan. Ik had wat moeite met het opzetten van de repo omdat ik een bestaande repo moest koppelen aan de map waarin ik de react app gemaakt had. Na wat geklooi was het me eindelijk gelukt om te pullen, committen en pushen. En ik kon wat testjes doen met nieuwe components aanmaken in React. Ik maakte eerste een knop die ik kon klikken en dat er dan een counter omhoog ging met de functie `useState`. Vervolgens maakte ik nog een elementeje er bij waarin die counter zichtbaar werd. Ik moest dan de counter globaal in `App.js` zetten en die doorgeven aan de knop en het element waar de count in zichtbaar werd. Daarbij vroeg ik hulp aan Angelo.
 
-Ik besprak ook nog hoe ik het kon aanpakken qua data. Ik besloot de Swapi Star Wars API te gebruiken om character data uit te gebruiken. Ik had deze API al eerder gebruikt bij een vak in de Minor Web Design & Development. Om het wat makkelijker te maken om te werken met de data begon ik met een lokaal bestand om daar alle Character data in te zetten. Dit in plaats van de data de fetchen van de API. 
+Ik besprak ook nog hoe ik het kon aanpakken qua data. Ik besloot de [swapi](https://swapi.dev/) Star Wars API te gebruiken om character data uit te gebruiken. Ik had deze API al eerder gebruikt bij een vak in de Minor Web Design & Development. Om het wat makkelijker te maken om te werken met de data begon ik met een lokaal bestand om daar alle character data in te zetten. Dit in plaats van de data de fetchen van de API. 
 
 ## Dinsdag 23 November
 
@@ -137,11 +137,31 @@ if (starWarsJson) {
 
 ## Donderdag 25 November
 
-De uitleg van Angelo ging over de `reduce`, `filter` en `sort` functions die standaard in JavaScript zitten en die erg krachtig zijn wanneer je ze goed gebruikt bij het opschonen van data die je in je React App gebruikt. Hij liet een voorbeeld zien van hoe je een filter functionaliteit kan maken in react met een dropdown menu waarin je een jaar selecteerd waarop je wilt filteren. Ook was er nog wat uitleg over `react-router` ook al had ik die al werkend in mijn project. Maar na de uitleg ben ik toch nog maar wat gaan verbeteren aan hoe het werkt door `Link` elementen toe te voegen in plaats van `<a>` tags en zette ik de `BrowserRouter` om de hele App heen in plaats van in de App om alles heen.
+De uitleg van Angelo ging over de `reduce`, `filter` en `sort` functions die standaard in JavaScript zitten en die erg krachtig zijn wanneer je ze goed gebruikt bij het opschonen van data die je in je React App gebruikt. Hij liet een voorbeeld zien van hoe je een filter functionaliteit kan maken in react met een dropdown menu waarin je een jaar selecteerd waarop je wilt filteren. Ook was er nog wat uitleg over `react-router-dom` ook al had ik die al werkend in mijn project. Maar na de uitleg ben ik toch nog maar wat gaan verbeteren aan hoe het werkt door `Link` elementen toe te voegen in plaats van `<a>` tags en zette ik de `BrowserRouter` om de hele App heen in plaats van in de App om alles heen.
 
-Ik ben gaan duiken in [het voorbeeld](https://www.d3indepth.com/force-layout/) wat Vincent mij had laten zien de dag er voor. Ik wil de oogkleuren daarin zetten en de grootte van de bolletjes laten afhangen van hoe vaak een kleur voor komt.
+Ik ben gaan duiken in [het voorbeeld](https://www.d3indepth.com/force-layout/) wat Vincent mij had laten zien de dag er voor. Ik wil de oogkleuren daarin zetten en de grootte van de bolletjes laten afhangen van hoe vaak een kleur voor komt en ook de oogkleur de kleur van de bolletjes laten zijn.
 
-Angelo hielp me later nog ook een filter functionaliteit te schrijven voor mijn eigen App. En ik wilde de data anders structureren om beter te kunnen passen in mijn datavisualisatie. Daarvoor moest ook de code die ik eerder met Vincent bedacht had herschreven worden naar een `reduce` versie. Met de opgeschoonde data kon ik dan verder in Vizhub.
+Angelo hielp me later nog ook een filter functionaliteit te schrijven voor mijn eigen App. En ik wilde de data anders structureren om beter te kunnen passen in mijn datavisualisatie die daar mee gemaakt moest worden. Daarvoor moest de code die ik eerder met Vincent bedacht had herschreven worden naar een `reduce` versie. De vorige code ie hierboven te lezen. Maar de code met behulp van Angelo kon de twee stappen in één keer doen.
+
+De output van de `reduce()` word ook als object terug gegeven wat in de vorige code niet mogelijk was. `reduce()` werkt met een `accumulator` of `acc` in het kort die te tel bij houd.
+
+```js
+if (starWarsJson) {
+   eyeColor = Object.values(starWarsJson.results.reduce((accumulator, item) => {
+   if (!accumulator[item.eye_color]) {
+      //als de oogkleur nog niet bestaat maak een nieuwe
+      accumulator[item.eye_color] = { count: 1, eye_color: item.eye_color }
+   } else {
+      // als de oogkleur wel bestaat tel eentje op bij die oogkleur
+      accumulator[item.eye_color].count++;
+   }
+   return accumulator
+   }, {}));
+}
+```
+
+
+Met de opgeschoonde data kon ik dan verder in [Vizhub](https://vizhub.com/). Ik kopieerde daar het voorbeeld in en probeerde mijn eige
 
 ## Vrijdag 26 November
 
