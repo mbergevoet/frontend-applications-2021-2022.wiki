@@ -253,15 +253,22 @@ Door in de return van het component te loopen over dit array kan ik voor elk ite
 ```
 const [selectedEpisodeId, setEpisode] = useState("");
 const onEpisodeChange = (e) => {
-        setEpisode(e.currentTarget.value)
+   // sets the value of setEpisode to the value of the select input 
+   setEpisode(e.currentTarget.value)
 }
+// get the star wars data from the context
 const starWarsJson = useContext(StarWarsContext);
-const filtered = starWarsJson && selectedEpisodeId ? starWarsJson.results.filter(item => {
-   return item.films.includes(selectedEpisodeId);
-}) : starWarsJson?.results
 
+// if a episode id has been selected and there is an Episodes array find the item where they are the same as the selectedEpisodeId
 const selectedEpisode = selectedEpisodeId && Episodes.find(item => item.id === selectedEpisodeId);
 
+// if there is starWarsJson and there is a selectedEpisodeId filter the characters where the EpsiodeId is the same as selectedEpisodeId
+const filtered = starWarsJson && selectedEpisodeId ? starWarsJson.results.filter(item => {
+   return item.films.includes(selectedEpisodeId);
+   // if they are both not there make filtered all the starWarsJson, which are all the characters unfiltered
+}) : starWarsJson?.results
+
+// if there is no filtered return nothing
 if (!filtered) {
    return null
 }
@@ -271,11 +278,30 @@ if (!filtered) {
 
 ## Maandag 29 November
 
-- Wiki schrijven
-Deloyen op Heroku
-Kijken naar tooltips op visualisatie
-Legenda toevoegen
-Router voor detail pagina opzetten
+Tijdens de gezamelijke uitleg had Angelo over Prettier, een extention van VSCode die automatisch je code format wanneer je opslaat. In het verleden heb ik dat gebruikt maar weer uitgezet omdat sommige formatering irritant was voor CSS bijvoorbeeld. Vicent legde uit hoe je je App live kan zetten via Vercel of via Github pages wat wel iets meer werk vereist. 
+
+Na de uitleg heb ik mijn app ook gedeplyed op Heroku. Daar had ik al wat meer ervaring mee en is wist hoe dat moest. Daarna heb ik me verdiept in het toevoegen van tooltips of interactie aan mijn visualisatie. Dat bleek nog best lastig. Ik heb meerdere voorbeelden([voorbeeld één](https://www.demo2s.com/javascript/javascript-d3-js-mouseover-on-force-layout-bubbles.html#LVD), [voorbeeld twee](https://bl.ocks.org/mbostock/1212215)) van force layout visualisaties bekeken en geprobeerd delen daar uit toe te voegen aan mijn eigen visualisatie. Helaas lukte dat niet. 
+
+Wel kon ik nog een legenda toevoegen aan de visualisatie. De ruwe data die ik al eerder met reduce had opgeschoond gebruikte ik daar voor en een slim trucje waarbij ik het `eyeColorScale` array weer kon gebruiken. Ik loop door de data en voor elk item maak ik een list item aan met daarin een span. Die span geef ik de achtergrondkleur van het `eyeColorScale` array. De rest van de styling doe ik dan wel met SASS maar de achtergrondkleur is het belangrijkst.
+
+```html
+<ul class="visualisation-legend">
+   {data.map((e, i) => (
+      <li >
+         <span style={{ background: eyeColorScale[i] }}></span>{e.eye_color}: {e.count}
+      </li>
+   ))}
+</ul>
+```
+
+Ik wilde ook nog heel graag een detail pagina maken voor elk charater waarop je nog wat extra informatie ziet. Daarvoor moest ik een nieuwe route aan maken met `/:id` er in. De routes zagen er toen zo uit.
+
+```html
+<Route exact path="/"><Home /></Route>
+<Route exact path="/filter"><Filter /></Route>
+<Route exact path="/filter/:characterId"><CharacterDetails /></Route>
+<Route exact path="/visualisation"><Visualisation /></Route>
+```
 
 ## Dinsdag 30 November
 
@@ -299,7 +325,7 @@ Ik heb Daniël ook peer feedback gegeven op zijn repo. Ik keek naar zijn code, m
 
 ## Woensdag 1 December
 
-## Donderdag 2 December
+Code comments toevoegen aan mijn code voor de leesbaarheid
 
-## Vrijdag 3 December
+## Donderdag 2 December
 
