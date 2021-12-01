@@ -250,7 +250,7 @@ Door in de return van het component te loopen over dit array kan ik voor elk ite
 
 
 
-```
+```js
 const [selectedEpisodeId, setEpisode] = useState("");
 const onEpisodeChange = (e) => {
    // sets the value of setEpisode to the value of the select input 
@@ -321,11 +321,11 @@ const path = window.location.pathname;
 const query = path.replace("/filter/", "https://swapi.dev/api/people/");
 ```
  
-Ik heb Daniël ook peer feedback gegeven op zijn repo. Ik keek naar zijn code, mappen structuur, Wiki, README en onnodige bestanden. 
+Ik heb Daniël ook peer feedback gegeven op zijn repo. Ik keek naar zijn code, mappen structuur, Wiki, README en onnodige bestanden. Hij liet ook issue's voor mij achter om te verwerken en verbeteren.
 
 ## Woensdag 1 December
 
-Code comments toevoegen aan mijn code voor de leesbaarheid
+Ik heb aan de Wiki gewerkt en de feedback van Daniël proberen te verwerken zoals code comments toegevoegd aan mijn code voor de leesbaarheid. 
 
 ## Donderdag 2 December
 
