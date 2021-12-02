@@ -318,14 +318,27 @@ De data moet dan nog binnen krijgen van het character dat je aanklikt. Daarvoor 
 
 ```js
 const path = window.location.pathname;
-const query = path.replace("/filter/", "https://swapi.dev/api/people/");
+const query = path.replace("/character/", "https://swapi.dev/api/people/");
 ```
  
 Ik heb Daniël ook peer feedback gegeven op zijn repo. Ik keek naar zijn code, mappen structuur, Wiki, README en onnodige bestanden. Hij liet ook issue's voor mij achter om te verwerken en verbeteren.
 
 ## Woensdag 1 December
 
-Ik heb aan de Wiki gewerkt en de feedback van Daniël proberen te verwerken zoals code comments toegevoegd aan mijn code voor de leesbaarheid. 
+Ik heb aan mijn Wiki gewerkt en code vorbeelden toegevoegd met uitleg naar aanleiding van de feedback van Daniël. Ook heb ik code comments toegevoegd. 
+
+Toen wilde ik nog heel graag de detail pagina werkend krijgen. Het was me al gelukt de dag er voor om de url uit te lezen. Het lukte me alleen nog niet om het juiste character te selecteren uit de data. Maar met deze functie was dat gelukt.
+
+```js
+const query = path.replace("/character/", "https://swapi.dev/api/people/");
+
+const selectedCharacter = starWarsJson.results.filter(character => {
+   return character.url === query;
+});
+``
+De `query` is de zoekopdracht eigenlijk, vandaar dat ik hem zo genoemd heb. Hier haal herschrijf ik de url weer met hoe hij ook in de data staat door `https://swapi.dev/api/people/` weer toe te voegen aan het character id. Dan door `filter()` te gebruiken loop ik over alle `starWarsJson` heen en filter het character er uit die die url heeft. Die data kan ik dan weer gebruiken om de pagina te rendren.
+
+Het probleem toen was weer dat het in een array zat en ik dus niet direct bij de data kwam zonder er nog een keer over heen te loopen. 
 
 ## Donderdag 2 December
 
