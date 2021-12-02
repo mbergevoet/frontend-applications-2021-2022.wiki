@@ -1,7 +1,3 @@
-# 
-
-Als data voor mijn React App heb ik de Star Wars API gebruikt. Daar binnen is veel data over de  beschikbaar. Ik heb er voor gekozen om alle characters lokaal op te halen en dat in een json bestand te zetten. De Star Was API heeft geen call limiet maar omdat de API op een bepaalde manier in elkaar zit leek dat me het beste. 
-
 # De Star Wars API
 
 Voor dit vak heb ik de [Star Wars API](https://swapi.dev/)gebruikt. Dit is een open REST API waarvoor je geen key nodig hebt. Maar omdat hij gratis is is er wel een limiet van 10.000 per dag. De API return Json en zit best irritant in elkaar. Elk karakters, alien soort, planeet of ruimteschip bevat meerdere sub arrays met daar in weer data over in welke film ze voorkomen, op welke planeet een karakter woont, welk karater in welke film voor kwam, welke soort een alien is. Om die constructie wilde ik heen gaan door in één keer alleen de karacters op te halen en het lokaal op te slaan in een Json bestand zodat ik die kan gebruiken om op te filteren.
@@ -65,4 +61,8 @@ Response voorbeeld:
     "url": "https://swapi.dev/api/people/1/"
 
 }
+
+# Concept
+
+Als concept heb ik een React App gemaakt die een database van een hoop Star Wars karakters bevat. Die kun je filteren op film en je kunt in de lijst meer te weten komen over een karakter door er op te klikken en naar de detail pagina te gaan. Dan is er nog een visualisatie waarbij ik data gebruikt heb van alle karakters om bij te houden welke oogkleur het meeste voorkomt. Daarvan heb ik met behulp van D3 een Force Layout visualisatie te maken. Daarin correspondeert de grootte van de bollen met hoe vaak een oogkleur voor komt. De visualisatie bevat een legenda en wanneer je hovert over een bol is het aantal ook nog een keer te zien. 
 
