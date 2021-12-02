@@ -216,7 +216,6 @@ const ref = useD3(
    (svg) => {
       // D3 code hier
    });
-              
 ```
 
 Door `useRef()` te gebruiken kun je D3 in React gebruiken en controle over de DOM geven. En door het een component een functie te maken kun je die weer importeren en direct je D3 code in zetten.
