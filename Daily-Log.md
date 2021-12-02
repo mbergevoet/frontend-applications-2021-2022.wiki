@@ -428,3 +428,5 @@ const tooltip = d3.select("body").append("div").attr("class", "tool-tip");
 .on("mouseout", function(d){ tooltip.style("display", "none");});
 ```
 Er word een div aangemaakt met class tool-tip. Als er over een bolletje heen gehoverd word de functie getriggered die de div `displat: inline-block` geeft enhem plaatst op de plek van je cursor met een offset. En als je er weer van af hoverd word de div weer op `display: none` gezet.
+
+Na code comments toegevoegd te hebben aan alle bestanden ben ik mijn Wiki op orde gaan maken. De app heb ik ook nog een keer opnieuw gedeloyed op Vercel. En mijn README moest ook nog wat updates krijgen.
