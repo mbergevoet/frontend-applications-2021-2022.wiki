@@ -338,7 +338,92 @@ const selectedCharacter = starWarsJson.results.filter(character => {
 ``
 De `query` is de zoekopdracht eigenlijk, vandaar dat ik hem zo genoemd heb. Hier haal herschrijf ik de url weer met hoe hij ook in de data staat door `https://swapi.dev/api/people/` weer toe te voegen aan het character id. Dan door `filter()` te gebruiken loop ik over alle `starWarsJson` heen en filter het character er uit die die url heeft. Die data kan ik dan weer gebruiken om de pagina te rendren.
 
-Het probleem toen was weer dat het in een array zat en ik dus niet direct bij de data kwam zonder er nog een keer over heen te loopen. 
+Het probleem toen was weer dat het in een array zat en ik dus niet direct bij de data kwam zonder er nog een keer over heen te loopen. Dus wilde ik het zo hebben zodat ik er met de object notatie bij kon komen. Daar voor had ik nog code geschreven die dat zou doen 
+
+```js
+const objetify = Object.assign({}, selectedCharacter);
+```
+
+Maar het bleek dat dat toch niks deed uiteindelijk en ik toch met een rare notatie verder moest om bij de properties van de characters te komen. Ik moet er `[0]` voor zetten omdat het object zit in het eerste item van het array.
+
+```js
+<li>Is {selectedCharacter[0].name}</li>
+```
+
+Vervolgens kan ik voor elke property dit doen om de html elementen te vullen met data. Dat zag er dan zo uit
+
+```js
+<ul>
+   <li>{selectedCharacter[0].name}</li>
+   <li>Is {selectedCharacter[0].height}</li>
+   <li>Weighs {selectedCharacter[0].mass}</li>
+   <li>Has {selectedCharacter[0].skin_color}</li>
+   <li>Has {selectedCharacter[0].eye_color} eyes</li>
+   <li>{selectedCharacter[0].hair_color}</li>
+   <li>{selectedCharacter[0].gender}</li>
+   <li>{selectedCharacter[0].birth_year}</li>
+   <li>{selectedCharacter[0].homeworld}</li>
+   <li>{!selectedCharacter[0].species[0]}/li>
+</ul>
+```
+
+Sommige waarden bij characters waren `n/a` of unknown. Daarvoor maakte ik nog inline if statements om dat af te vangen en te vervangen voor iets leesbaarders. 
+
+```js
+<li>{selectedCharacter[0].hair_color === "n/a" ? "Not applicable" : + selectedCharacter[0].hair_color}</li>
+
+<li>{selectedCharacter[0].gender === "n/a" ? "Not applicable" : + selectedCharacter[0]}</li>
+
+<li>{!selectedCharacter[0].species[0] ? "human" : selectedCharacter[0].species[0]}</li>
+```
 
 ## Donderdag 2 December
 
+Ik wilde de detail pagina stylen en de propperties van de characters nog leesbaarder maken. Ik voegde daarom nog extra tekst doe aan de `<li>` items.
+
+```js
+<ul>
+   <li>{selectedCharacter[0].name}
+   <li>Is {selectedCharacter[0].height} centimeters tall</li>
+   <li>Weighs {selectedCharacter[0].mass} kilograms</li>
+   <li>Has {selectedCharacter[0].skin_color} skin</li>
+   <li>Has {selectedCharacter[0].eye_color} eyes</li>
+   <li>{selectedCharacter[0].hair_color === "n/a" ? "Doesn't have hair" : "Has " + selectedCharacter[0].hair_color + " hair"}</li>
+   <li>{selectedCharacter[0].gender === "n/a" ? "Has no gender" : "Is " + selectedCharacter[0].gender}</li>
+   <li>Was born {yearNumber} years before the battle of Yavin</li>
+   <li>Lives on planet {selectedCharacter[0].homeworld}</li>
+   <li>{!selectedCharacter[0].species[0] ? "Is human" : selectedCharacter[0].species[0]}</li>
+</ul>
+```
+
+Er was ook nog een property in de character data waarin staat in welke films ze voorkomen. Dit stond op de manier van `https://swapi.dev/api/films/1/`. Maar dat cijfer kan ik gebruiken om te renderen in de app maar ik besloot het nog anders te doen. Ik haal na het replacen van de url data op uit een andere array waarbij ik het id van de episode gebruik als index voor dat array. Daar moet dan weer 1 van afgetrokken worden omdat een array begint bij 0 en dan komt de juiste episode er uit. Dat gebeurt allemaal in een `map()` zodat voor elke film in het array een nieuw list item word aangemaakt. 
+
+```js
+<li>{selectedCharacter[0].name} appeared in:
+  <ul>
+      {selectedCharacter[0].films.map(film => {
+      const lastSlash = film.replace("https://swapi.dev/api/films/", "")
+      const episodeNumber = lastSlash.replace("/", "");
+      return <li> {episodeOrder[episodeNumber - 1]} </li>
+      })}
+   </ul>
+</li>
+```
+
+Toen heb ik de pagina weer gestylt zodat dat er mooi uit kwam te zien. Aan mijn visualisatie wilde ik ook graag nog een tooltip toevoegen. Dat was gelukkig ook vrij makkelijk. 
+
+```js
+const tooltip = d3.select("body").append("div").attr("class", "tool-tip");
+
+...
+
+.on("mousemove", function(event, d){
+   tooltip
+      .style("left", event.pageX - 0 + "px")
+      .style("top", event.pageY - 40 + "px")
+      .style("display", "inline-block")
+      .html((d.name + ": " + d.radius / 7));
+})
+.on("mouseout", function(d){ tooltip.style("display", "none");});
+```
+Er word een div aangemaakt met class tool-tip. Als er over een bolletje heen gehoverd word de functie getriggered die de div `displat: inline-block` geeft enhem plaatst op de plek van je cursor met een offset. En als je er weer van af hoverd word de div weer op `display: none` gezet.
