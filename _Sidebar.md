@@ -14,4 +14,4 @@
 
 [:satellite: Routing](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/Routing)
 
-[:unlock: Refelectie](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/Conclusion)
+[:unlock: Refelectie](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/Reflectie)
