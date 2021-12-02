@@ -1,6 +1,6 @@
 # Documentation
 
-[ :open_book: Daily log](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/Daily-Log)
+[ :open_book: Dagelijks Logboek](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/Daily-Log)
 
 [ :thought_balloon: Peer Feedback](https://github.com/mbergevoet/frontend-applications-2021-2022/wiki/Peer-feedback)
 
