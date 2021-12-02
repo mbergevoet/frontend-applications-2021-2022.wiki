@@ -335,7 +335,8 @@ const query = path.replace("/character/", "https://swapi.dev/api/people/");
 const selectedCharacter = starWarsJson.results.filter(character => {
    return character.url === query;
 });
-``
+```
+
 De `query` is de zoekopdracht eigenlijk, vandaar dat ik hem zo genoemd heb. Hier haal herschrijf ik de url weer met hoe hij ook in de data staat door `https://swapi.dev/api/people/` weer toe te voegen aan het character id. Dan door `filter()` te gebruiken loop ik over alle `starWarsJson` heen en filter het character er uit die die url heeft. Die data kan ik dan weer gebruiken om de pagina te rendren.
 
 Het probleem toen was weer dat het in een array zat en ik dus niet direct bij de data kwam zonder er nog een keer over heen te loopen. Dus wilde ik het zo hebben zodat ik er met de object notatie bij kon komen. Daar voor had ik nog code geschreven die dat zou doen 
