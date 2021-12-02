@@ -182,7 +182,8 @@ Thuis wilde ik nog heel graag zorgen dat de bollen ook de kleur van de ogen hadd
 
 
 ```js
-const eyeColorScale = ['#2E536F', '#F5FC6A', '#FF4D29', '#634E34', '#497665', '#000', '#FF8229', '#C3C185', '#FF8ad8', '#FFF', '#A72AC7', '#F7D000', '#06913B', '#FFF'];
+const eyeColorScale = ['#2E536F', '#F5FC6A', '#FF4D29', '#634E34', '#497665', '#000', 
+'#FF8229', '#C3C185', '#FF8ad8', '#FFF', '#A72AC7', '#F7D000', '#06913B', '#FFF'];
 
 const nodes = data.map(function (d, index) {
    return {
